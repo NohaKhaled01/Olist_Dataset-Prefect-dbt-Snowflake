@@ -1,6 +1,10 @@
 # Olist E-Commerce End-to-End ELT Pipeline
 
-An end-to-end, production-grade ELT (Extract, Load, Transform) data pipeline that ingests raw e-commerce data, loads it into Snowflake, transforms it into a Star Schema using dbt, and orchestrates the entire process using Prefect. The final analytics tables are designed to be consumed by BI tools like Power BI.
+An ELT orchestrated data pipeline built on the [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) using Prefect, dbt and Snowflake. Final analytics tables are to be consumed by BI tools.
+
+This project is built on top of an earlier dbt implementation done on the same Olist dataset. The goal was to continue learning the modern analytics-engineering workflow; orchestrating and automating the data processing from when the data lands to the BI report/dashboard.
+
+> **Companion project:** [Olist Dataset - dbt Project](https://github.com/NohaKhaled01/Olist_Dataset-dbtProject) — the dbt work where I built the dbt transformation layer, creating an analytical star schema to be consumed by BI tools.
 
 ## Architecture
 
@@ -38,10 +42,12 @@ An end-to-end, production-grade ELT (Extract, Load, Transform) data pipeline tha
 - **Infrastructure as Code (IaC):** Deployments, schedules, and work pool assignments are version-controlled using a `prefect.yaml` file, moving orchestration away from Python scripts and into a declarative configuration.
 - **Modular dbt Project:** Follows dbt best practices with distinct staging, intermediate, and marts layers, utilizing a custom `generate_schema_name` macro for clean schema separation in Snowflake.
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
-├── OlistRawTables/                 # Directory containing raw CSV source data
+├── Docker/                         # Docker files directory
+│   ├── Dockerfile                  # Recipe for building the Prefect Worker image
+│   ├── .dockerignore               # Files excluded from the Docker build
 ├── olist_dbt/                      # dbt project directory
 │   ├── models/
 │   │   ├── staging/                # Cleansed and casted raw data
@@ -50,15 +56,16 @@ An end-to-end, production-grade ELT (Extract, Load, Transform) data pipeline tha
 │   ├── macros/                     # Custom dbt macros (schema routing)
 │   ├── seeds/                      # Static reference data
 │   └── dbt_project.yml             # dbt configuration
-├── olist_ingestion.py              # Prefect flow for loading CSVs to Snowflake
+├── olist_ingestion_map.py          # Prefect flow for loading CSVs to Snowflake
 ├── olist_transformation.py         # Prefect flow for orchestrating dbt
+├── PublicPrivatekey.py             # Private-Public key generator for Snowflake's MFA
+├── prefect_snowflake_connection_keys.py         # Prefect Blocks configuration to Snowflake
+├── snowflake_connection_test.py    # Testing snowflake connection
 ├── prefect.yaml                    # Infrastructure as Code for deployments
-├── Dockerfile                      # Recipe for building the Prefect Worker image
 ├── requirements.txt                # Python dependencies
-└── .dockerignore                   # Files excluded from the Docker build
 ```
 
-## 🚀 The Pipeline Breakdown
+## The Pipeline Breakdown
 
 ### 1. Ingestion (`olist_ingestion.py`)
 
@@ -79,7 +86,7 @@ An end-to-end, production-grade ELT (Extract, Load, Transform) data pipeline tha
 - A Dockerized Prefect Worker polls the `olist-etl-pool` for work.
 - Deployments are managed entirely via `prefect.yaml`.
 
-## ⚙️ How to Run Locally
+## How to Run Locally
 
 > **Note:** This project requires active Snowflake and Prefect environments.
 
@@ -109,14 +116,13 @@ An end-to-end, production-grade ELT (Extract, Load, Transform) data pipeline tha
 
 4. **Run the Pipeline:**
 
-   Navigate to <http://127.0.0.1:4200> in your browser, go to the **Deployments** tab, and trigger the `olist-ingestion-deployment`. The Prefect Automation will handle the rest!
+   Navigate to <http://127.0.0.1:4200> in your browser, go to the **Deployments** tab, and trigger the `olist-ingestion-deployment`.
 
-## 🔮 Future Enhancements (Roadmap)
+## Future Enhancements (Roadmap)
 
-- [ ] Migrate the entire stack to Azure (Prefect Server on Azure Container Apps, Worker pulling from Azure Container Registry).
-- [ ] Implement CI/CD via GitHub Actions to automatically run `prefect deploy --all` on merge to `main`.
-- [ ] Implement Prefect Event-Driven file watchers to trigger ingestion the second a new CSV lands in the directory.
-- [ ] Add custom caching policies to the ingestion script to avoid re-uploading unchanged CSVs.
+- Migrate the entire stack to Azure (Prefect Server on Azure Container Apps, Worker pulling from Azure Container Registry).
+- Implement CI/CD via GitHub Actions to automatically run `prefect deploy --all` on merge to `main`.
+- Add custom caching policies to the ingestion script to avoid re-uploading unchanged CSVs.
 
 ---
 
