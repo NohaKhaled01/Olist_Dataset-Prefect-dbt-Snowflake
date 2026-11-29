@@ -1,8 +1,8 @@
-# Olist E-Commerce End-to-End ELT Pipeline
+# Olist E-Commerce End-to-End ELT Orchestrated Pipeline
 
 An ELT orchestrated data pipeline built on the [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) using Prefect, dbt and Snowflake. Final analytics tables are to be consumed by BI tools.
 
-This project is built on top of an earlier dbt implementation done on the same Olist dataset. The goal was to continue learning the modern analytics-engineering workflow; orchestrating and automating the data processing from when the data lands to the BI report/dashboard.
+This project is built on top of an earlier dbt implementation done on the same Olist dataset. The goal was to continue learning the modern analytics-engineering workflow; orchestrating and automating the data processing from when the data lands to the BI report/dashboard. I borrowed the dbt project from the previous project, connected it to Snowflake and ran it with Prefect.
 
 > **Companion project:** [Olist Dataset - dbt Project](https://github.com/NohaKhaled01/Olist_Dataset-dbtProject) — the dbt work where I built the dbt transformation layer, creating an analytical star schema to be consumed by BI tools.
 
