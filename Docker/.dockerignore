@@ -1,0 +1,8 @@
+# Files to ignore:
+
+# Sensitive information files:
+
+PublicPrivatekey.py
+
+# Other ignore files
+*.prefectignore

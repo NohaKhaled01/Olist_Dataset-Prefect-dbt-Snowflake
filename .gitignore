@@ -1,0 +1,15 @@
+# Ignore private files
+private_key.pem
+prefect_snowflake_connection.py
+
+# Ignore working ipynb files
+*.ipynb
+
+# Ignore dbt's profiles yml 
+profiles.yml
+
+# Raw data folder
+OlistRawTables/
+
+# Working files
+__pycache__
