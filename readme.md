@@ -1,4 +1,4 @@
-# Olist E-Commerce End-to-End ELT Orchestrated Pipeline
+# Olist E-Commerce Orchestrated ELT Pipeline
 
 An ELT orchestrated data pipeline built on the [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) using Prefect, dbt and Snowflake. Final analytics tables are to be consumed by BI tools.
 
@@ -18,7 +18,7 @@ This project is built on top of an earlier dbt implementation done on the same O
 [Prefect Automations] ◄──(Triggers)── [dbt + Prefect] ──(Transformation)──► [Snowflake (ANALYTICS Schema)]
                                                                                    │
                                                                                    ▼
-                                                                             [Power BI Dashboard]
+                                                                             [BI Dashboard]
 ```
 
 ## Tech Stack
@@ -120,9 +120,10 @@ This project is built on top of an earlier dbt implementation done on the same O
 
 ## Future Enhancements (Roadmap)
 
+- Break down the transformation script into multiple scripts, and add more specific error messages where possible, to make debugging easier.
+- Add custom caching policies to the ingestion script to avoid re-uploading unchanged CSVs.
 - Migrate the entire stack to Azure (Prefect Server on Azure Container Apps, Worker pulling from Azure Container Registry).
 - Implement CI/CD via GitHub Actions to automatically run `prefect deploy --all` on merge to `main`.
-- Add custom caching policies to the ingestion script to avoid re-uploading unchanged CSVs.
 
 ---
 
