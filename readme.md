@@ -56,6 +56,9 @@ This project is built on top of an earlier dbt implementation done on the same O
 │   ├── macros/                     # Custom dbt macros (schema routing)
 │   ├── seeds/                      # Static reference data
 │   └── dbt_project.yml             # dbt configuration
+├── PowerBI/                        # PowerBI Snapshots
+│   ├── olist-snowflake-powerbi.png # Sample dashboard in PowerBI
+│   └── olist-snowflake-powerbi-tables.png       # Relationships between imported tables in PowerBI
 ├── olist_ingestion_map.py          # Prefect flow for loading CSVs to Snowflake
 ├── olist_transformation.py         # Prefect flow for orchestrating dbt
 ├── PublicPrivatekey.py             # Private-Public key generator for Snowflake's MFA
